@@ -1,0 +1,21 @@
+py -m venv venv
+activa el entorno virtual
+
+
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+venv\Scripts\Activate.ps1
+activa el emtorno en powershell
+
+pip install fastapi uvicorn sqlalchemy pyodbc python-dotenv
+
+#inicializar SQL server
+docker-compose -f sql_server_local.yml up -d
+
+#librerias python
+pip install -r requirements.txt
+
+#iniciar app
+uvicorn app:app --reload
+
+#consultar en navegador para la api con las rutas
+http://127.0.0.1:8000/docs
